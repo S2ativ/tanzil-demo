@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TANZIL — онлайн-обучение Корану</title>
+  <meta name="description" content="TANZIL — онлайн-обучение Корану: арабский алфавит, чтение с нуля, правила таджвида, исправление чтения и индивидуальные занятия. Отдельное обучение для мужчин и женщин.">
+  <meta name="theme-color" content="#071426">
+  <meta property="og:title" content="TANZIL — онлайн-обучение Корану">
+  <meta property="og:description" content="Путь к Корану начинается с первого шага.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="TANZIL — на главную">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="8" y="8" width="24" height="24" />
+          <rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" />
+          <circle cx="20" cy="20" r="4.2" />
+        </svg>
+        <span class="logo__text">TANZIL</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="#about" class="nav__link">О проекте</a>
+        <a href="#courses" class="nav__link">Направления</a>
+        <a href="#process" class="nav__link">Как проходит</a>
+        <a href="#advantages" class="nav__link">Преимущества</a>
+        <a href="#faq" class="nav__link">Вопросы</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+        <a href="#enroll" class="btn btn--gold btn--sm nav__cta">Записаться</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__bismillah reveal" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+          <p class="eyebrow reveal">Онлайн-обучение Корану</p>
+          <h1 class="hero__title reveal">Путь к&nbsp;Корану начинается с&nbsp;<em>первого шага</em></h1>
+          <p class="hero__text reveal">Знание Корана — это свет в сердце, опора в жизни и путь к довольству Аллаха.</p>
+          <div class="hero__actions reveal">
+            <a href="#enroll" class="btn btn--gold">Записаться на обучение</a>
+            <a href="#courses" class="btn btn--outline">Подробнее об обучении</a>
+          </div>
+          <ul class="hero__facts reveal">
+            <li><span class="hero__facts-dot"></span>Онлайн из любой точки мира</li>
+            <li><span class="hero__facts-dot"></span>Отдельно для мужчин и женщин</li>
+            <li><span class="hero__facts-dot"></span>Обучение с нуля</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <svg class="mushaf" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#D9BD7E"/>
+                <stop offset=".5" stop-color="#A88A45"/>
+                <stop offset="1" stop-color="#7C6430"/>
+              </linearGradient>
+              <linearGradient id="gPage" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F3EBD7"/>
+                <stop offset="1" stop-color="#D9CBA8"/>
+              </linearGradient>
+              <radialGradient id="gLight" cx=".5" cy=".55" r=".5">
+                <stop offset="0" stop-color="#C5A568" stop-opacity=".45"/>
+                <stop offset=".6" stop-color="#C5A568" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#C5A568" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gArch" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0F2643"/>
+                <stop offset="1" stop-color="#071426"/>
+              </linearGradient>
+              <clipPath id="archClip">
+                <path d="M62 500 V215 C62 128 128 78 200 34 C272 78 338 128 338 215 V500 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- arch -->
+            <path d="M62 500 V215 C62 128 128 78 200 34 C272 78 338 128 338 215 V500 Z" fill="url(#gArch)"/>
+            <g clip-path="url(#archClip)">
+              <circle cx="200" cy="320" r="210" fill="url(#gLight)" class="mushaf__light"/>
+              <g class="mushaf__rays" stroke="#C5A568" stroke-opacity=".12" stroke-width="1">
+                <line x1="200" y1="300" x2="40" y2="60"/>
+                <line x1="200" y1="300" x2="110" y2="20"/>
+                <line x1="200" y1="300" x2="200" y2="0"/>
+                <line x1="200" y1="300" x2="290" y2="20"/>
+                <line x1="200" y1="300" x2="360" y2="60"/>
+              </g>
+            </g>
+            <path d="M62 500 V215 C62 128 128 78 200 34 C272 78 338 128 338 215 V500" fill="none" stroke="url(#gGold)" stroke-width="2"/>
+            <path d="M78 500 V219 C78 141 138 96 200 56 C262 96 322 141 322 219 V500" fill="none" stroke="#A88A45" stroke-opacity=".45" stroke-width="1"/>
+
+            <!-- star on top -->
+            <g transform="translate(200 116)" fill="none" stroke="url(#gGold)" stroke-width="1.4">
+              <rect x="-11" y="-11" width="22" height="22"/>
+              <rect x="-11" y="-11" width="22" height="22" transform="rotate(45)"/>
+              <circle r="3.4" fill="#C5A568" stroke="none"/>
+            </g>
+
+            <!-- verse -->
+            <text x="200" y="190" text-anchor="middle" class="mushaf__ayah" direction="rtl">ٱقْرَأْ بِٱسْمِ رَبِّكَ</text>
+
+            <!-- book cover -->
+            <path d="M200 302 C168 287 116 283 74 294 L74 402 C116 392 168 396 200 412 C232 396 284 392 326 402 L326 294 C284 283 232 287 200 302 Z" fill="#0B1D33" stroke="url(#gGold)" stroke-width="1.6"/>
+            <!-- pages -->
+            <path d="M200 300 C170 285 122 281 84 291 L84 394 C122 384 170 388 200 404 Z" fill="url(#gPage)"/>
+            <path d="M200 300 C230 285 278 281 316 291 L316 394 C278 384 230 388 200 404 Z" fill="url(#gPage)"/>
+
+            <!-- page frames -->
+            <path d="M190 308 C166 297 128 294 96 301 L96 384 C128 377 166 380 190 391 Z" fill="none" stroke="#A88A45" stroke-opacity=".7" stroke-width=".9"/>
+            <path d="M210 308 C234 297 272 294 304 301 L304 384 C272 377 234 380 210 391 Z" fill="none" stroke="#A88A45" stroke-opacity=".7" stroke-width=".9"/>
+
+            <!-- text lines -->
+            <g fill="none" stroke="#5b4a26" stroke-opacity=".42" stroke-width="1.6" stroke-linecap="round">
+              <path d="M106 318 C130 313 160 314 182 321"/>
+              <path d="M106 330 C130 325 160 326 182 333"/>
+              <path d="M106 342 C130 337 160 338 182 345"/>
+              <path d="M106 354 C130 349 160 350 182 357"/>
+              <path d="M106 366 C130 361 160 362 182 369"/>
+              <path d="M120 377 C140 373 160 374 176 379"/>
+              <path d="M218 321 C240 314 270 313 294 318"/>
+              <path d="M218 333 C240 326 270 325 294 330"/>
+              <path d="M218 345 C240 338 270 337 294 342"/>
+              <path d="M218 357 C240 350 270 349 294 354"/>
+              <path d="M218 369 C240 362 270 361 294 366"/>
+              <path d="M224 379 C240 374 260 373 280 377"/>
+            </g>
+            <line x1="200" y1="300" x2="200" y2="404" stroke="#7C6430" stroke-opacity=".6" stroke-width="1"/>
+
+            <!-- rehal stand -->
+            <g stroke="url(#gGold)" stroke-width="9" stroke-linecap="round">
+              <line x1="118" y1="410" x2="282" y2="482"/>
+              <line x1="282" y1="410" x2="118" y2="482"/>
+            </g>
+            <circle cx="200" cy="446" r="5" fill="#071426" stroke="#C5A568" stroke-width="1.5"/>
+
+            <!-- floor line -->
+            <line x1="62" y1="499" x2="338" y2="499" stroke="#A88A45" stroke-opacity=".6"/>
+
+            <!-- floating sparks -->
+            <g fill="#C5A568" class="mushaf__sparks">
+              <circle cx="128" cy="240" r="1.6"/>
+              <circle cx="276" cy="226" r="1.3"/>
+              <circle cx="246" cy="262" r="1"/>
+              <circle cx="150" cy="200" r="1"/>
+              <circle cx="300" cy="280" r="1.5"/>
+            </g>
+          </svg>
+          <div class="hero__ring" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Прокрутить вниз">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section about" id="about">
+      <div class="container about__inner">
+        <div class="about__text">
+          <p class="eyebrow reveal">О проекте</p>
+          <h2 class="section__title reveal">TANZIL — пространство для бережного изучения Корана</h2>
+          <div class="divider reveal" aria-hidden="true"><span></span></div>
+          <p class="reveal">TANZIL — образовательный проект, посвящённый онлайн-обучению Корану. Мы помогаем сделать первые шаги тем, кто только начинает знакомство с арабскими буквами, и сопровождаем тех, кто хочет читать правильно и красиво.</p>
+          <p class="reveal">Занятия проходят онлайн, поэтому учиться можно из дома, в спокойной обстановке и в удобном темпе. Для мужчин и для женщин обучение организовано отдельно.</p>
+          <a href="#enroll" class="link-arrow reveal">Записаться на первое занятие <span aria-hidden="true">→</span></a>
+        </div>
+
+        <figure class="quote reveal">
+          <div class="quote__frame" aria-hidden="true"></div>
+          <p class="quote__ar" lang="ar" dir="rtl">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</p>
+          <blockquote class="quote__ru">«Читай во имя твоего Господа, Который сотворил»</blockquote>
+          <figcaption class="quote__src">Сура «Аль-Алак», 96:1</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== COURSES ===== -->
+    <section class="section courses" id="courses">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">Направления обучения</p>
+          <h2 class="section__title reveal">Выберите, с чего начать</h2>
+          <div class="divider reveal" aria-hidden="true"><span></span></div>
+          <p class="section__lead reveal">Программы для разного уровня — от первого знакомства с буквами до совершенствования чтения.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal">
+            <span class="card__num">01</span>
+            <div class="card__icon" aria-hidden="true">
+              <span class="card__glyph" lang="ar">أ ب ت</span>
+            </div>
+            <h3 class="card__title">Арабский алфавит</h3>
+            <p class="card__text">Знакомство с буквами, их написанием и звучанием. Правильное произношение с первых занятий.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__num">02</span>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 12c-5-3-12-4-18-2v26c6-2 13-1 18 2 5-3 12-4 18-2V10c-6-2-13-1-18 2Z"/><path d="M24 12v26"/></svg>
+            </div>
+            <h3 class="card__title">Чтение Корана с нуля</h3>
+            <p class="card__text">Пошаговый путь от слогов к словам и аятам. Для тех, кто никогда раньше не читал по-арабски.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__num">03</span>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M8 30c4-8 8-8 12 0s8 8 12 0 8-8 8-8"/><path d="M8 20c4-8 8-8 12 0s8 8 12 0 8-8 8-8" opacity=".5"/><circle cx="24" cy="38" r="2"/></svg>
+            </div>
+            <h3 class="card__title">Правила таджвида</h3>
+            <p class="card__text">Изучение правил чтения: точки выхода звуков, долготы, слияния и паузы — с практикой на аятах.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__num">04</span>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M10 34 32 12l4 4-22 22H10v-4Z"/><path d="M28 16l4 4"/><path d="M26 38h12"/></svg>
+            </div>
+            <h3 class="card__title">Исправление чтения</h3>
+            <p class="card__text">Для тех, кто уже читает: разбор ошибок, работа над произношением и уверенностью в чтении.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card__num">05</span>
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="7"/><path d="M11 40c1.5-8 7-12 13-12s11.5 4 13 12"/></svg>
+            </div>
+            <h3 class="card__title">Индивидуальные занятия</h3>
+            <p class="card__text">Программа под ваши цели и уровень. Полное внимание преподавателя на каждом уроке.</p>
+          </article>
+
+          <a href="#enroll" class="card card--cta reveal">
+            <span class="card__ornament" aria-hidden="true"></span>
+            <h3 class="card__title">Не знаете, что выбрать?</h3>
+            <p class="card__text">Напишите нам — на первом знакомстве определим уровень и подскажем подходящее направление.</p>
+            <span class="link-arrow">Записаться <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="section process" id="process">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">Как проходит обучение</p>
+          <h2 class="section__title reveal">Три простых шага</h2>
+          <div class="divider reveal" aria-hidden="true"><span></span></div>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <div class="step__badge"><span>1</span></div>
+            <h3 class="step__title">Знакомство и определение уровня</h3>
+            <p class="step__text">Вы пишете нам в Telegram, мы знакомимся, узнаём ваши цели и бережно определяем текущий уровень.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step__badge"><span>2</span></div>
+            <h3 class="step__title">Подбор программы обучения</h3>
+            <p class="step__text">Подбираем направление и программу, которые подходят именно вам, — без лишнего и без спешки.</p>
+          </li>
+          <li class="step reveal">
+            <div class="step__badge"><span>3</span></div>
+            <h3 class="step__title">Онлайн-занятия</h3>
+            <p class="step__text">Занимаетесь онлайн из дома и шаг за шагом продвигаетесь к уверенному и правильному чтению.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== ADVANTAGES ===== -->
+    <section class="section advantages" id="advantages">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">Преимущества обучения</p>
+          <h2 class="section__title reveal">Почему выбирают TANZIL</h2>
+          <div class="divider reveal" aria-hidden="true"><span></span></div>
+        </header>
+
+        <div class="adv">
+          <div class="adv__item reveal">
+            <svg class="adv__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c5 5 7 10 7 16s-2 11-7 16c-5-5-7-10-7-16s2-11 7-16Z"/></svg>
+            <h3>Онлайн из любой точки</h3>
+            <p>Не нужно никуда ехать — достаточно телефона или компьютера и спокойного места.</p>
+          </div>
+          <div class="adv__item reveal">
+            <svg class="adv__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M6 36c1-6 5-9 10-9s9 3 10 9M22 36c1-6 5-9 10-9s9 3 10 9"/><path d="M24 8v32" stroke-dasharray="2 3"/></svg>
+            <h3>Раздельное обучение</h3>
+            <p>Отдельная запись и занятия для мужчин и для женщин.</p>
+          </div>
+          <div class="adv__item reveal">
+            <svg class="adv__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V28M20 38V22M30 38V16M40 38V10"/></svg>
+            <h3>С самого начала</h3>
+            <p>Можно прийти без каких-либо знаний — начнём с алфавита и первых звуков.</p>
+          </div>
+          <div class="adv__item reveal">
+            <svg class="adv__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4 8 9 1-6.5 6.5L32 30l-8-4-8 4 1.5-8.5L11 15l9-1 4-8Z"/><path d="M14 42h20"/></svg>
+            <h3>Индивидуальный подход</h3>
+            <p>Программа и темп подбираются под ваши цели и уровень.</p>
+          </div>
+          <div class="adv__item reveal">
+            <svg class="adv__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20v8M20 14v20M26 18v12M32 10v28M38 20v8"/></svg>
+            <h3>Внимание к таджвиду</h3>
+            <p>Правильное произношение и правила чтения — основа каждого занятия.</p>
+          </div>
+          <div class="adv__item reveal">
+            <svg class="adv__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40s-14-8-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 11-14 19-14 19Z"/></svg>
+            <h3>Спокойная атмосфера</h3>
+            <p>Без давления и спешки — с уважением к каждому ученику и его пути.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ENROLL ===== -->
+    <section class="section enroll" id="enroll">
+      <div class="enroll__pattern" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">Запись на обучение</p>
+          <h2 class="section__title reveal">Сделайте первый шаг сегодня</h2>
+          <div class="divider reveal" aria-hidden="true"><span></span></div>
+          <p class="section__lead reveal">Выберите, кому написать, — откроется чат в Telegram. Расскажите о своём уровне и целях, и мы подберём программу.</p>
+        </header>
+
+        <div class="enroll__grid">
+          <a class="enroll-card reveal" href="https://t.me/Abdulal1m" target="_blank" rel="noopener noreferrer">
+            <span class="enroll-card__corner enroll-card__corner--tl" aria-hidden="true"></span>
+            <span class="enroll-card__corner enroll-card__corner--br" aria-hidden="true"></span>
+            <span class="enroll-card__label">Для мужчин</span>
+            <span class="enroll-card__title">Мужчинам</span>
+            <span class="enroll-card__handle">@Abdulal1m</span>
+            <span class="enroll-card__btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.1ZM9 14.2l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7.1-.3 3.3L9 14.2Z"/></svg>
+              Написать в Telegram
+            </span>
+          </a>
+
+          <a class="enroll-card reveal" href="https://t.me/Mual1ma" target="_blank" rel="noopener noreferrer">
+            <span class="enroll-card__corner enroll-card__corner--tl" aria-hidden="true"></span>
+            <span class="enroll-card__corner enroll-card__corner--br" aria-hidden="true"></span>
+            <span class="enroll-card__label">Для женщин</span>
+            <span class="enroll-card__title">Женщинам</span>
+            <span class="enroll-card__handle">@Mual1ma</span>
+            <span class="enroll-card__btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.1ZM9 14.2l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7.1-.3 3.3L9 14.2Z"/></svg>
+              Написать в Telegram
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow reveal">Отзывы</p>
+          <h2 class="section__title reveal">Слова наших учеников</h2>
+          <div class="divider reveal" aria-hidden="true"><span></span></div>
+          <p class="section__lead reveal">Скоро здесь появятся отзывы тех, кто прошёл обучение в TANZIL.</p>
+        </header>
+
+        <div class="reviews__grid">
+          <article class="review reveal">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <div class="review__lines" aria-hidden="true"><span></span><span></span><span></span><span class="short"></span></div>
+            <p class="review__note">Место для отзыва ученика</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Имя ученика</b><small>Направление обучения</small></span>
+            </div>
+          </article>
+          <article class="review reveal">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <div class="review__lines" aria-hidden="true"><span></span><span></span><span class="short"></span></div>
+            <p class="review__note">Место для отзыва ученицы</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Имя ученицы</b><small>Направление обучения</small></span>
+            </div>
+          </article>
+          <article class="review reveal">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <div class="review__lines" aria-hidden="true"><span></span><span></span><span></span><span class="short"></span></div>
+            <p class="review__note">Место для отзыва ученика</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Имя ученика</b><small>Направление обучения</small></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq" id="faq">
+      <div class="container faq__inner">
+        <header class="section__head section__head--left">
+          <p class="eyebrow reveal">Вопросы и ответы</p>
+          <h2 class="section__title reveal">Часто задаваемые вопросы</h2>
+          <div class="divider divider--left reveal" aria-hidden="true"><span></span></div>
+          <p class="section__lead reveal">Не нашли ответ? Напишите нам в Telegram — с радостью ответим.</p>
+        </header>
+
+        <div class="faq__list">
+          <details class="faq__item reveal">
+            <summary>Можно ли начать, если я совсем не знаю арабского?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Да. Направления «Арабский алфавит» и «Чтение Корана с нуля» созданы как раз для тех, кто начинает с самого начала.</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Как проходят занятия?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Занятия проходят онлайн. Подробности о формате и платформе вы узнаете при записи — их согласуют с вами лично.</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Есть ли отдельное обучение для женщин?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Да. Для мужчин и женщин запись и обучение проходят отдельно — для каждого есть свой контакт в разделе «Запись».</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Как определяется мой уровень?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>На первом знакомстве мы узнаём ваши цели и опыт, а затем подбираем подходящее направление и программу.</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Я уже читаю, но с ошибками. Мне подойдёт обучение?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Конечно. Для этого есть направления «Исправление чтения» и «Правила таджвида».</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Сколько стоит обучение и как выбрать время занятий?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Стоимость и расписание уточняются при записи. Напишите нам в Telegram, и мы ответим на все вопросы.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTS ===== -->
+    <section class="section contacts" id="contacts">
+      <div class="container">
+        <div class="contacts__box reveal">
+          <div class="contacts__intro">
+            <p class="eyebrow">Контакты</p>
+            <h2 class="section__title">Свяжитесь с нами</h2>
+            <p>Ответим на вопросы об обучении и поможем выбрать направление.</p>
+          </div>
+          <ul class="contacts__list">
+            <li>
+              <span class="contacts__label">Мужчинам</span>
+              <a href="https://t.me/Abdulal1m" target="_blank" rel="noopener noreferrer">Telegram · @Abdulal1m</a>
+            </li>
+            <li>
+              <span class="contacts__label">Женщинам</span>
+              <a href="https://t.me/Mual1ma" target="_blank" rel="noopener noreferrer">Telegram · @Mual1ma</a>
+            </li>
+            <li>
+              <span class="contacts__label">Формат</span>
+              <span>Онлайн-занятия</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo" aria-label="TANZIL — наверх">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="8" y="8" width="24" height="24" />
+          <rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" />
+          <circle cx="20" cy="20" r="4.2" />
+        </svg>
+        <span class="logo__text">TANZIL</span>
+      </a>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="#about">О проекте</a>
+        <a href="#courses">Направления</a>
+        <a href="#process">Как проходит</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#enroll">Запись</a>
+      </nav>
+      <p class="footer__copy">© <span id="year">2026</span> TANZIL. Онлайн-обучение Корану.</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" id="toTop" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
