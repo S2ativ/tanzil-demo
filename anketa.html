@@ -59,7 +59,7 @@
   .btn.main{background:linear-gradient(135deg,#D9BD7E,var(--acc) 45%,var(--acc2));color:#1a1408;box-shadow:0 8px 30px rgba(197,165,104,.25)}
   .btn.main:disabled{opacity:.35;box-shadow:none}
   .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);flex:0 0 auto;padding:0 18px;font-weight:500;font-size:15px}
-  .btn.wa{background:#25d366;color:#04140a}
+  .btn.tg{background:#2AABEE;color:#fff}
   .stack{display:grid;gap:10px;margin-top:18px}
   .feat{display:grid;gap:10px;margin:6px 0 24px}
   .feat div{display:flex;gap:12px;align-items:center;color:#cfc6b0;font-size:15px}
@@ -98,8 +98,8 @@
 /* ========= НАСТРОЙКИ — поменяйте под себя ========= */
 const CONFIG = {
   name: "Алим",               // как вы представляетесь заказчику
-  whatsapp: "79640117855",          // номер WhatsApp: только цифры, с 7, без + и пробелов
-  replyTime: "в течение дня",       // когда ответите
+  telegram: "",               // ваш ник в Telegram без @. Если пусто, откроется выбор чата
+  replyTime: "в течение дня", // когда ответите
 };
 /* ================================================== */
 
@@ -131,6 +131,16 @@ const Q = [
    q:"Расскажите про новые направления",
    h:"По каждому пару предложений: для кого оно (с нуля или для тех, кто уже знает основы), чему научится ученик, по какой книге или программе идёте, если это важно.",
    ph:"Например: Арабская грамматика. Для тех, кто уже читает. Разбираем ..."},
+
+  {id:"grammar", k:"Наука по грамматике", type:"text", area:true, show:a=>(a.dirs||[]).includes("grammar"),
+   q:"Какую науку арабской грамматики планируете преподавать?",
+   h:"Например, нахв, сарф или обе. Напишите, как она должна называться на сайте.",
+   ph:"Например: нахв и сарф"},
+
+  {id:"hadith", k:"Хадисы", type:"text", area:true, show:a=>(a.dirs||[]).includes("hadith"),
+   q:"Какие хадисы будете изучать?",
+   h:"Сборник или программа, например «40 хадисов имама ан-Навави». Как это назвать на сайте.",
+   ph:"Например: 40 хадисов имама ан-Навави"},
 
   {id:"gender", k:"Для кого", type:"single", q:"Направления для мужчин и для женщин одинаковые?", opts:[
     {v:"all", t:"Да, всё есть и для братьев, и для сестёр"},
@@ -190,6 +200,10 @@ const Q = [
     {v:"voice", t:"Голосовые или видео"},
     {v:"none", t:"Пока нет", soft:true}]},
 
+  {id:"rcount", k:"Сколько отзывов", type:"text", show:a=>!(a.reviews||[]).includes("none"),
+   q:"Сколько примерно отзывов у вас есть?", h:"Отдельно от учеников и от учениц, если знаете.",
+   ph:"Например: 10 от учеников и 6 от учениц"},
+
   {id:"rsign", k:"Подпись отзывов", type:"single", show:a=>!(a.reviews||[]).includes("none"),
    q:"Как подписывать авторов отзывов?", opts:[
     {v:"name", t:"Имя"},
@@ -209,6 +223,11 @@ const Q = [
     {v:"several", t:"Есть несколько видео, пришлю все"},
     {v:"no", t:"Видео пока не нужно"}]},
 
+  {id:"videoAbout", k:"О видео", type:"text", area:true, show:a=>a.video && a.video!=="no",
+   q:"Расскажите про видео-приглашение",
+   h:"Куда оно приглашает и что в нём: на обучение, на набор в группу, в академию? Если есть ссылка на него в Instagram, вставьте сюда.",
+   ph:"Например: приглашение на набор, ссылка https://instagram.com/..."},
+
   {id:"socials", k:"Соцсети", type:"text", area:true,
    q:"Ссылки на ваши соцсети", h:"Instagram, Telegram-канал и другие. Добавлю их на сайт.",
    ph:"https://instagram.com/..."},
@@ -224,10 +243,6 @@ const Q = [
     {v:"buy", t:"Нет, нужно купить"},
     KNOW]},
 
-  {id:"time", k:"Сроки", type:"single", q:"Когда хотите запустить новую версию?", opts:[
-    {v:"urgent", t:"Как можно скорее"},
-    {v:"month", t:"В течение месяца"},
-    {v:"free", t:"Не горит, важнее качество"}]},
 
   {id:"more", k:"Комментарий и контакт", type:"contact", q:"Последний шаг",
    h:"Что ещё важно добавить на сайт? И куда вам удобно ответить."},
@@ -275,7 +290,7 @@ function renderWelcome(){
       <div><b>1</b>Около 10 минут, часть вопросов просто с вариантами</div>
       <div><b>2</b>Если ответа пока нет, вопрос можно пропустить</div>
       <div><b>3</b>Фото, видео и отзывы пришлёте отдельно в чат</div>
-      <div><b>4</b>В конце ответы отправятся мне в WhatsApp</div>
+      <div><b>4</b>В конце ответы отправятся мне в Telegram</div>
     </div></div>`;
   footIn.innerHTML = `<button class="btn main" id="go">${started?"Продолжить":"Начать"} →</button>`;
   $("#go").onclick = () => { step = 0; if(started){ const V=visible(); const i=V.findIndex(q=>A[q.id]===undefined); step = i<0?V.length:i; } render(); };
@@ -366,9 +381,9 @@ function renderSummary(){
 
 function report(){
   const V=visible();
-  const lines = ["📋 *Анкета TANZIL*", ""];
-  V.forEach(q=>{ lines.push(`▫️ *${q.k}:* ${answerText(q)||"-"}`); });
-  lines.push("", "_Заполнено через анкету_");
+  const lines = ["Анкета TANZIL", ""];
+  V.forEach(q=>{ lines.push(`${q.k}: ${answerText(q)||"-"}`, ""); });
+  lines.push("Заполнено через анкету");
   return lines.join("\n");
 }
 
@@ -381,21 +396,27 @@ async function copyText(t){
 function renderDone(){
   progress(-1,1); $("#back").hidden=false;
   const text = report();
-  const url = "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text);
-  const tooLong = url.length > 6000;
+  const direct = !!CONFIG.telegram;
+  const share = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(text);
+  const tooLong = share.length > 6000;
+  const href = direct ? "https://t.me/"+CONFIG.telegram : (tooLong ? "https://t.me/" : share);
+  const hint = direct
+    ? "Нажмите кнопку: ответы скопируются, и откроется чат со мной в Telegram. Останется вставить их и отправить."
+    : (tooLong ? "Нажмите кнопку: ответы скопируются, и откроется Telegram. Вставьте их в чат со мной и отправьте."
+               : "Нажмите кнопку: откроется Telegram с готовым сообщением. Выберите чат со мной и отправьте.");
   app.innerHTML = `<div class="screen" style="text-align:center">
     <div class="big" style="font-family:Georgia,serif;color:var(--acc);font-size:44px">✓</div><h2>Спасибо! Осталось отправить</h2>
-    <p class="hint">Нажмите кнопку, и откроется WhatsApp с готовым сообщением, останется нажать «Отправить».</p>
+    <p class="hint">${hint}</p>
     <div class="stack">
-      <a class="btn wa" id="wa" href="${tooLong ? "https://wa.me/"+CONFIG.whatsapp : url}" target="_blank" rel="noopener">💬 Отправить в WhatsApp</a>
-      <button class="btn ghost" id="cp" style="flex:1">📋 Скопировать ответы</button>
+      <a class="btn tg" id="tg" href="${href}" target="_blank" rel="noopener">Отправить в Telegram</a>
+      <button class="btn ghost" id="cp" style="flex:1">Скопировать ответы</button>
     </div>
-    <p class="note">${tooLong?"Ответы скопируются автоматически. В WhatsApp просто вставьте их в сообщение.":"Если WhatsApp не открылся, скопируйте ответы и вставьте в любой чат со мной."}</p>
+    <p class="note">Если Telegram не открылся, скопируйте ответы и вставьте в любой чат со мной.</p>
     <p class="note">${esc(CONFIG.name)} · отвечу ${esc(CONFIG.replyTime)}</p>
   </div>`;
   footIn.innerHTML = "";
-  $("#wa").addEventListener("click", async ()=>{ const ok=await copyText(text); if(tooLong) toast(ok?"Ответы скопированы, вставьте их в чат":"Скопируйте ответы кнопкой ниже"); });
-  $("#cp").onclick = async ()=>{ toast((await copyText(text))?"Скопировано ✓":"Не получилось скопировать"); };
+  $("#tg").addEventListener("click", async ()=>{ const ok=await copyText(text); if(direct||tooLong) toast(ok?"Ответы скопированы, вставьте их в чат":"Скопируйте ответы кнопкой ниже"); });
+  $("#cp").onclick = async ()=>{ toast((await copyText(text))?"Скопировано":"Не получилось скопировать"); };
 }
 
 $("#back").onclick = () => {
