@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Анкета для сайта TANZIL</title>
+<style>
+  :root{
+    --bg:#071426; --card:#0B1D33; --card2:#10263F; --line:#1d3350;
+    --text:#E8DFC9; --muted:#9a9787; --acc:#C5A568; --acc2:#A88A45;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;min-height:100%}
+  body{
+    background:
+      radial-gradient(600px 400px at 85% -10%, rgba(197,165,104,.14), transparent 60%),
+      radial-gradient(500px 400px at -10% 110%, rgba(168,138,69,.08), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:18px 18px 120px;min-height:100vh;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:22px;min-height:44px}
+  .back{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;cursor:pointer;flex:none}
+  .back[hidden]{visibility:hidden;display:block}
+  .prog{flex:1}
+  .bar{height:6px;border-radius:6px;background:var(--card2);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px;transition:width .35s ease}
+  .ptxt{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+  .screen{animation:in .32s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:30px;line-height:1.2;margin-bottom:14px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:24px;line-height:1.3;margin-bottom:8px}
+  .hint{color:var(--muted);font-size:14px;line-height:1.45;margin-bottom:20px}
+  .lead{color:#cfc6b0;font-size:16px;line-height:1.55;margin-bottom:22px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;min-height:58px;border-radius:var(--r);
+       background:var(--card);border:1.5px solid var(--line);color:var(--text);font-size:16px;cursor:pointer;transition:.15s}
+  .opt:active{transform:scale(.985)}
+  .opt .e{font-size:22px;width:28px;text-align:center;flex:none}
+  .opt .e:empty{display:none}
+  .opt .t{flex:1}
+  .opt .d{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .opt .chk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:#1a1408}
+  .opt.single .chk{border-radius:50%}
+  .opt.on{border-color:var(--acc);background:linear-gradient(135deg,rgba(197,165,104,.14),rgba(168,138,69,.06))}
+  .opt.on .chk{background:var(--acc);border-color:var(--acc)}
+  .opt.on .chk::after{content:"✓";font-weight:700}
+  .opt.soft{background:transparent;border-style:dashed}
+  input,textarea{width:100%;padding:16px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);color:var(--text);font-size:16px;font-family:inherit;outline:none;transition:.15s}
+  input:focus,textarea:focus{border-color:var(--acc)}
+  textarea{min-height:110px;resize:vertical;line-height:1.45}
+  label.f{display:block;font-size:13px;color:var(--muted);margin:14px 0 8px}
+  .foot{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+  .foot .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+  .btn{flex:1;min-height:56px;border-radius:16px;border:0;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn.main{background:linear-gradient(135deg,#D9BD7E,var(--acc) 45%,var(--acc2));color:#1a1408;box-shadow:0 8px 30px rgba(197,165,104,.25)}
+  .btn.main:disabled{opacity:.35;box-shadow:none}
+  .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);flex:0 0 auto;padding:0 18px;font-weight:500;font-size:15px}
+  .btn.wa{background:#25d366;color:#04140a}
+  .stack{display:grid;gap:10px;margin-top:18px}
+  .feat{display:grid;gap:10px;margin:6px 0 24px}
+  .feat div{display:flex;gap:12px;align-items:center;color:#cfc6b0;font-size:15px}
+  .feat b{width:34px;height:34px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}
+  .sum{display:grid;gap:8px}
+  .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .row .k{font-size:12px;color:var(--muted);margin-bottom:3px}
+  .row .v{font-size:15px;line-height:1.4;word-break:break-word}
+  .row .v.empty{color:#5f6b7d}
+  .row .ed{margin-left:auto;color:var(--acc);font-size:13px;flex:none;padding-top:2px}
+  .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-200%);visibility:hidden;background:var(--card2);border:1px solid var(--acc);color:var(--text);padding:12px 18px;border-radius:14px;font-size:15px;transition:.3s;z-index:9;max-width:90%;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+  .note{font-size:13px;color:var(--muted);line-height:1.45;margin-top:14px;text-align:center}
+  .big{font-size:64px;margin:20px 0 10px}
+  .skip{background:none;border:0;color:var(--muted);font-size:15px;padding:12px;cursor:pointer;margin-top:10px;width:100%}
+  .logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.32em;font-size:20px;color:var(--acc2);margin:4px 0 14px}
+  .feat b{font-weight:700;color:var(--acc);font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">TANZIL</div>
+  <div class="top">
+    <button class="back" id="back" aria-label="Назад" hidden>←</button>
+    <div class="prog" id="prog" style="visibility:hidden">
+      <div class="bar"><i id="barI"></i></div>
+      <div class="ptxt"><span id="pNum"></span><span id="pLeft"></span></div>
+    </div>
+  </div>
+  <div id="app"></div>
+</div>
+<div class="foot" id="foot"><div class="in" id="footIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========= НАСТРОЙКИ — поменяйте под себя ========= */
+const CONFIG = {
+  name: "Алим",               // как вы представляетесь заказчику
+  whatsapp: "79640117855",          // номер WhatsApp: только цифры, с 7, без + и пробелов
+  replyTime: "в течение дня",       // когда ответите
+};
+/* ================================================== */
+
+const KNOW = {v:"idk", t:"Пока не знаю, обсудим", soft:true};
+
+const Q = [
+  {id:"name", k:"Имя", type:"text", q:"Как к вам обращаться?", ph:"Ваше имя", req:true},
+
+  {id:"brand", k:"Название", type:"single", q:"Как называем проект на сайте?", h:"Сейчас на сайте просто TANZIL.", opts:[
+    {v:"tanzil", t:"Оставить просто TANZIL"},
+    {v:"academy", t:"TANZIL Academy"},
+    {v:"akademiya", t:"Академия TANZIL"},
+    {v:"other", t:"Другой вариант", d:"Напишете в конце анкеты"},
+    KNOW]},
+
+  {id:"dirs", k:"Направления", type:"multi", q:"Какие направления будут на сайте?", h:"Отметьте все, которые планируете, включая новые.", opts:[
+    {v:"zero", t:"Чтение Корана с нуля"},
+    {v:"fix", t:"Исправление чтения"},
+    {v:"hifz", t:"Заучивание Корана"},
+    {v:"tajweed", t:"Правила таджвида"},
+    {v:"alphabet", t:"Арабский алфавит"},
+    {v:"arabic", t:"Арабский язык"},
+    {v:"grammar", t:"Арабская грамматика"},
+    {v:"hadith", t:"Хадисы"},
+    {v:"indiv", t:"Индивидуальные занятия"},
+    {v:"other", t:"Другое", d:"Напишете в следующем вопросе"}]},
+
+  {id:"dirsInfo", k:"О новых направлениях", type:"text", area:true,
+   q:"Расскажите про новые направления",
+   h:"По каждому пару предложений: для кого оно (с нуля или для тех, кто уже знает основы), чему научится ученик, по какой книге или программе идёте, если это важно.",
+   ph:"Например: Арабская грамматика. Для тех, кто уже читает. Разбираем ..."},
+
+  {id:"gender", k:"Для кого", type:"single", q:"Направления для мужчин и для женщин одинаковые?", opts:[
+    {v:"all", t:"Да, всё есть и для братьев, и для сестёр"},
+    {v:"part", t:"Нет, часть только для кого-то одного", d:"Уточните в следующем вопросе"},
+    KNOW]},
+  {id:"genderInfo", k:"Разделение по полу", type:"text", area:true, show:a=>a.gender==="part",
+   q:"Какие направления только для мужчин или только для женщин?", ph:"Например: хадисы пока только для мужчин"},
+
+  {id:"period", k:"Период цен", type:"single", q:"Цены 5 000, 4 500 и 4 000 ₽ на сайте указаны за что?", h:"Сейчас там написано «в месяц».", opts:[
+    {v:"month", t:"В месяц, всё верно"},
+    {v:"lesson", t:"За одно занятие"},
+    {v:"course", t:"За весь курс"},
+    {v:"other", t:"По-другому", d:"Напишете в конце анкеты"}]},
+
+  {id:"prices", k:"Цены новых направлений", type:"text", area:true,
+   q:"Сколько стоят новые направления?", h:"Напишите цену для каждого. Если цены пока нет, так и напишите.",
+   ph:"Например: арабский язык 4 500 ₽ в месяц"},
+
+  {id:"trial", k:"Пробное занятие", type:"single", q:"Есть пробное занятие или бесплатное знакомство?", h:"Если есть, это стоит показать на сайте: людям проще решиться.", opts:[
+    {v:"free", t:"Да, бесплатно"},
+    {v:"paid", t:"Да, но платно"},
+    {v:"no", t:"Нет"},
+    KNOW]},
+
+  {id:"format", k:"Формат занятий", type:"multi", q:"Как проходят занятия?", h:"Можно выбрать несколько.", opts:[
+    {v:"one", t:"Индивидуально, один на один"},
+    {v:"group", t:"В группе"},
+    {v:"zoom", t:"Zoom"},
+    {v:"tg", t:"Telegram"},
+    {v:"wa", t:"WhatsApp"},
+    {v:"other", t:"Другая платформа", d:"Напишете в конце анкеты"}]},
+
+  {id:"schedule", k:"Частота и длительность", type:"text",
+   q:"Сколько занятий в неделю и сколько длится одно?", ph:"Например: 2 раза в неделю по 45 минут"},
+
+  {id:"tcount", k:"Количество учителей", type:"single", q:"Сколько учителей показываем на сайте?", opts:[
+    {v:"1", t:"Одного"},
+    {v:"2", t:"Двоих"},
+    {v:"3", t:"Троих"},
+    {v:"4+", t:"Четверых и больше"},
+    {v:"none", t:"Пока не показываем"}]},
+
+  {id:"tinfo", k:"Об учителях", type:"text", area:true, show:a=>a.tcount && a.tcount!=="none",
+   q:"Расскажите про каждого учителя",
+   h:"Как подписывать (имя, устаз, муаллима), какие предметы ведёт, где учился, есть ли иджаза, сколько лет преподаёт. Пишите только то, что можно публиковать.",
+   ph:"Например: Абдулалим. Ведёт ... Учился в ..."},
+
+  {id:"tphoto", k:"Фото учителей", type:"single", show:a=>a.tcount && a.tcount!=="none",
+   q:"Нужны фото учителей?", opts:[
+    {v:"yes", t:"Да, пришлём фото"},
+    {v:"no", t:"Без фото", d:"Сделаю аккуратные карточки без лиц"},
+    {v:"mixed", t:"У кого-то будет фото, у кого-то нет"}]},
+
+  {id:"reviews", k:"Какие есть отзывы", type:"multi", q:"Какие отзывы у вас уже есть?", h:"Сами отзывы пришлёте мне в чат, здесь просто отметьте.", ex:["none"], opts:[
+    {v:"shots", t:"Скриншоты переписок"},
+    {v:"text", t:"Текстом"},
+    {v:"voice", t:"Голосовые или видео"},
+    {v:"none", t:"Пока нет", soft:true}]},
+
+  {id:"rsign", k:"Подпись отзывов", type:"single", show:a=>!(a.reviews||[]).includes("none"),
+   q:"Как подписывать авторов отзывов?", opts:[
+    {v:"name", t:"Имя"},
+    {v:"name1", t:"Имя и первая буква фамилии"},
+    {v:"init", t:"Только инициалы"},
+    {v:"anon", t:"Без имени: «Ученик», «Ученица»"}]},
+
+  {id:"rconsent", k:"Согласие на отзывы", type:"single", show:a=>!(a.reviews||[]).includes("none"),
+   q:"Ученики согласны, чтобы их отзывы были на сайте?", opts:[
+    {v:"yes", t:"Да, согласны"},
+    {v:"ask", t:"Ещё спросим"},
+    KNOW]},
+
+  {id:"video", k:"Видео на главной", type:"single", q:"Видео-приглашение на главную страницу",
+   h:"Из Instagram видео встраивать не стоит: в России он без VPN не открывается, и у многих оно не загрузится. Поэтому нужен сам файл, я размещу его прямо на сайте. В Telegram отправляйте его как файл, а не как видео, иначе оно сожмётся.", opts:[
+    {v:"yes", t:"Пришлю файлом"},
+    {v:"several", t:"Есть несколько видео, пришлю все"},
+    {v:"no", t:"Видео пока не нужно"}]},
+
+  {id:"socials", k:"Соцсети", type:"text", area:true,
+   q:"Ссылки на ваши соцсети", h:"Instagram, Telegram-канал и другие. Добавлю их на сайт.",
+   ph:"https://instagram.com/..."},
+
+  {id:"contacts", k:"Контакты для записи", type:"single", q:"Контакты для записи остаются те же?",
+   h:"Сейчас: мужчинам @Abdulal1m, женщинам @Mual1ma (Telegram).", opts:[
+    {v:"same", t:"Да, те же"},
+    {v:"change", t:"Нет, будут другие", d:"Напишете в конце анкеты"},
+    {v:"add", t:"Те же, но нужно добавить ещё", d:"Например, WhatsApp или телефон"}]},
+
+  {id:"domain", k:"Домен", type:"single", q:"Есть у вас домен, то есть адрес сайта?", h:"Например, tanzil.ru.", opts:[
+    {v:"have", t:"Да, уже есть"},
+    {v:"buy", t:"Нет, нужно купить"},
+    KNOW]},
+
+  {id:"time", k:"Сроки", type:"single", q:"Когда хотите запустить новую версию?", opts:[
+    {v:"urgent", t:"Как можно скорее"},
+    {v:"month", t:"В течение месяца"},
+    {v:"free", t:"Не горит, важнее качество"}]},
+
+  {id:"more", k:"Комментарий и контакт", type:"contact", q:"Последний шаг",
+   h:"Что ещё важно добавить на сайт? И куда вам удобно ответить."},
+];
+
+/* ========= Состояние ========= */
+let A = {}; let step = -1; // -1 = приветствие; Q.length = сводка; "done" = финал
+const KEY = "brief_tanzil_v1";
+try { const s = JSON.parse(localStorage.getItem(KEY)||"null"); if (s && s.A) { A = s.A; } } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A})); } catch(e){} };
+
+const visible = () => Q.filter(q => !q.show || q.show(A));
+const $ = s => document.querySelector(s);
+const app = $("#app"), footIn = $("#footIn");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2600); }
+
+function progress(i, n){
+  const p=$("#prog"); p.style.visibility = (i>=0 && i<n) ? "visible" : "hidden";
+  $("#barI").style.width = (i<0?0:Math.min(100,((i)/n)*100))+"%";
+  $("#pNum").textContent = `Готово ${Math.round(i/n*100)}%`;
+  const left = Math.max(1, Math.round((n-i)*30/60));
+  $("#pLeft").textContent = `≈ ${left} мин`;
+  $("#back").hidden = i < 0 || step==="done";
+}
+
+function render(){
+  window.scrollTo(0,0);
+  const V = visible();
+  if (step === -1) return renderWelcome();
+  if (step === "done") return renderDone();
+  if (step >= V.length) return renderSummary();
+  renderQ(V[step], step, V.length);
+}
+
+function renderWelcome(){
+  progress(-1,1);
+  const started = Object.keys(A).length>0;
+  app.innerHTML = `<div class="screen">
+    <div class="tag">Анкета для сайта</div>
+    <h1>Соберём новую версию сайта TANZIL</h1>
+    <p class="lead">Ваши ответы помогут добавить новые направления, учителей, отзывы и видео. Заполняйте спокойно: ответы сохраняются, можно закрыть страницу и вернуться позже.</p>
+    <div class="feat">
+      <div><b>1</b>Около 10 минут, часть вопросов просто с вариантами</div>
+      <div><b>2</b>Если ответа пока нет, вопрос можно пропустить</div>
+      <div><b>3</b>Фото, видео и отзывы пришлёте отдельно в чат</div>
+      <div><b>4</b>В конце ответы отправятся мне в WhatsApp</div>
+    </div></div>`;
+  footIn.innerHTML = `<button class="btn main" id="go">${started?"Продолжить":"Начать"} →</button>`;
+  $("#go").onclick = () => { step = 0; if(started){ const V=visible(); const i=V.findIndex(q=>A[q.id]===undefined); step = i<0?V.length:i; } render(); };
+}
+
+function renderQ(q, i, n){
+  progress(i, n);
+  let body = "";
+  const val = A[q.id];
+  if (q.type==="single" || q.type==="multi"){
+    body = `<div class="opts">` + q.opts.map(o=>{
+      const on = q.type==="single" ? val===o.v : (val||[]).includes(o.v);
+      return `<button class="opt ${q.type==="single"?"single":""} ${on?"on":""} ${o.soft?"soft":""}" data-v="${o.v}">
+        <span class="e">${o.e||""}</span><span class="t">${esc(o.t)}${o.d?`<span class="d">${esc(o.d)}</span>`:""}</span><span class="chk"></span></button>`;
+    }).join("") + `</div>`;
+  } else if (q.type==="text"){
+    body = q.area ? `<textarea id="tx" placeholder="${esc(q.ph||"")}">${esc(val||"")}</textarea>`
+                  : `<input id="tx" placeholder="${esc(q.ph||"")}" value="${esc(val||"")}" autocomplete="off">`;
+  } else if (q.type==="contact"){
+    const v = val||{};
+    body = `<label class="f">Комментарий, пожелания, особенности (необязательно)</label>
+      <textarea id="cm" placeholder="Например: хотим отдельный раздел с расписанием">${esc(v.comment||"")}</textarea>
+      <label class="f">Телефон или ник в Telegram для ответа</label>
+      <input id="ct" placeholder="+7 ... или @username" value="${esc(v.contact||"")}" autocomplete="tel">`;
+  }
+  app.innerHTML = `<div class="screen"><h2>${esc(q.q)}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:`<div style="height:14px"></div>`}${body}
+    ${(!q.req && q.type!=="contact" && q.type!=="multi") ? `<button class="skip" id="skip">Пропустить →</button>`:""}</div>`;
+
+  const next = () => { save(); step++; render(); };
+  const sk = $("#skip"); if (sk) sk.onclick = () => { if(A[q.id]===undefined) A[q.id]=null; next(); };
+
+  if (q.type==="single"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      A[q.id]=b.dataset.v; app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b));
+      save(); setTimeout(next, 220);
+    });
+    footIn.innerHTML = val!=null ? `<button class="btn main" id="nx">Далее →</button>` : "";
+    if (val!=null) $("#nx").onclick = next;
+  }
+  if (q.type==="multi"){
+    const ex = q.ex || ["idk"];
+    if (!Array.isArray(A[q.id])) A[q.id] = [];
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v; let arr=A[q.id];
+      if (arr.includes(v)) arr = arr.filter(x=>x!==v);
+      else arr = ex.includes(v) ? [v] : arr.filter(x=>!ex.includes(x)).concat(v);
+      A[q.id]=arr; save();
+      app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",arr.includes(x.dataset.v)));
+    });
+    footIn.innerHTML = `<button class="btn main" id="nx">Далее →</button>`;
+    $("#nx").onclick = next;
+  }
+  if (q.type==="text"){
+    const tx=$("#tx");
+    footIn.innerHTML = `<button class="btn main" id="nx" ${q.req&&!(val||"").trim()?"disabled":""}>Далее →</button>`;
+    const nx=$("#nx");
+    tx.oninput=()=>{ A[q.id]=tx.value; save(); if(q.req) nx.disabled=!tx.value.trim(); };
+    if (!q.area) tx.onkeydown=e=>{ if(e.key==="Enter" && !nx.disabled){ e.preventDefault(); next(); } };
+    nx.onclick=next;
+  }
+  if (q.type==="contact"){
+    const upd=()=>{ A[q.id]={comment:$("#cm").value, contact:$("#ct").value}; save(); };
+    $("#cm").oninput=upd; $("#ct").oninput=upd;
+    footIn.innerHTML = `<button class="btn main" id="nx">Проверить ответы →</button>`;
+    $("#nx").onclick=()=>{ upd(); next(); };
+  }
+}
+
+function answerText(q){
+  const v = A[q.id];
+  if (v==null || v==="" ) return "";
+  if (q.type==="single") { const o=q.opts.find(o=>o.v===v); return o?o.t:""; }
+  if (q.type==="multi") return (v||[]).map(x=>(q.opts.find(o=>o.v===x)||{}).t).filter(Boolean).join(", ");
+  if (q.type==="contact") return [v.comment&&v.comment.trim(), v.contact&&("Контакт: "+v.contact.trim())].filter(Boolean).join(" · ");
+  return String(v).trim();
+}
+
+function renderSummary(){
+  const V=visible(); progress(V.length, V.length); $("#prog").style.visibility="hidden"; $("#back").hidden=false;
+  app.innerHTML = `<div class="screen"><div class="tag">Почти готово</div><h2>Проверьте ответы</h2>
+    <p class="hint">Нажмите на любой пункт, чтобы изменить.</p><div class="sum">` +
+    V.map((q,i)=>{ const t=answerText(q); return `<div class="row" data-i="${i}"><div><div class="k">${esc(q.k)}</div>
+      <div class="v ${t?"":"empty"}">${t?esc(t):"не указано"}</div></div><span class="ed">изменить</span></div>`; }).join("") + `</div></div>`;
+  app.querySelectorAll(".row").forEach(r=>r.onclick=()=>{ step=+r.dataset.i; render(); });
+  footIn.innerHTML = `<button class="btn main" id="nx">Всё верно →</button>`;
+  $("#nx").onclick=()=>{ step="done"; render(); };
+}
+
+function report(){
+  const V=visible();
+  const lines = ["📋 *Анкета TANZIL*", ""];
+  V.forEach(q=>{ lines.push(`▫️ *${q.k}:* ${answerText(q)||"-"}`); });
+  lines.push("", "_Заполнено через анкету_");
+  return lines.join("\n");
+}
+
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; } catch(e){}
+  try { const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; } catch(e){ return false; }
+}
+
+function renderDone(){
+  progress(-1,1); $("#back").hidden=false;
+  const text = report();
+  const url = "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text);
+  const tooLong = url.length > 6000;
+  app.innerHTML = `<div class="screen" style="text-align:center">
+    <div class="big" style="font-family:Georgia,serif;color:var(--acc);font-size:44px">✓</div><h2>Спасибо! Осталось отправить</h2>
+    <p class="hint">Нажмите кнопку, и откроется WhatsApp с готовым сообщением, останется нажать «Отправить».</p>
+    <div class="stack">
+      <a class="btn wa" id="wa" href="${tooLong ? "https://wa.me/"+CONFIG.whatsapp : url}" target="_blank" rel="noopener">💬 Отправить в WhatsApp</a>
+      <button class="btn ghost" id="cp" style="flex:1">📋 Скопировать ответы</button>
+    </div>
+    <p class="note">${tooLong?"Ответы скопируются автоматически. В WhatsApp просто вставьте их в сообщение.":"Если WhatsApp не открылся, скопируйте ответы и вставьте в любой чат со мной."}</p>
+    <p class="note">${esc(CONFIG.name)} · отвечу ${esc(CONFIG.replyTime)}</p>
+  </div>`;
+  footIn.innerHTML = "";
+  $("#wa").addEventListener("click", async ()=>{ const ok=await copyText(text); if(tooLong) toast(ok?"Ответы скопированы, вставьте их в чат":"Скопируйте ответы кнопкой ниже"); });
+  $("#cp").onclick = async ()=>{ toast((await copyText(text))?"Скопировано ✓":"Не получилось скопировать"); };
+}
+
+$("#back").onclick = () => {
+  const V=visible();
+  if (step==="done") step = V.length;
+  else if (step>0) step = Math.min(step, V.length) - 1;
+  else step = -1;
+  render();
+};
+render();
+</script>
+</body>
+</html>
