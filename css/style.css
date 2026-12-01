@@ -763,3 +763,65 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 10px); }
   .teacher__about { font-size: 15px; }
   .logo__sub { font-size: 8.5px; }
 }
+
+/* ---------- Video ---------- */
+.video__inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 7vw, 100px); align-items: center; }
+.video__src { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); margin-top: 14px; }
+.video__text p:not(.eyebrow):not(.video__src) { color: var(--text-dim); font-size: 17px; }
+.video__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.video__frame {
+  justify-self: center; width: min(100%, 360px); aspect-ratio: 9 / 16;
+  padding: 10px; border-radius: 28px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--bg-3), var(--bg-2));
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(197, 165, 104, .05);
+}
+.video__frame video { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; background: #000; display: block; }
+
+/* ---------- Real reviews ---------- */
+.reviews__filter { display: flex; justify-content: center; gap: 10px; margin: -24px 0 40px; flex-wrap: wrap; }
+.chip {
+  min-height: 40px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  border: 1px solid var(--line); color: var(--text-dim); transition: all .3s var(--ease);
+}
+.chip:hover { color: var(--text); border-color: var(--gold-2); }
+.chip.is-active { background: rgba(168, 138, 69, .16); color: var(--gold-3); border-color: var(--gold); }
+.reviews__grid { display: block; columns: 3 320px; column-gap: 22px; }
+.reviews__grid .review { break-inside: avoid; margin-bottom: 22px; border-style: solid; border-color: var(--line-soft); display: block; }
+.reviews__grid .review[hidden] { display: none; }
+.review__text { position: relative; font-size: 15.5px; line-height: 1.7; color: var(--text); margin-bottom: 22px; }
+.reviews__more { text-align: center; margin-top: 18px; }
+
+/* ---------- Prices: other courses ---------- */
+.prices__more {
+  max-width: 760px; margin: 40px auto 0; padding: 30px 36px;
+  border-radius: var(--radius); border: 1px solid var(--line-soft); background: rgba(11, 29, 51, .5);
+}
+.prices__more-title { font-family: var(--f-serif); font-size: 24px; font-weight: 600; color: var(--gold-2); margin-bottom: 10px; }
+.prices__more li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line-soft); }
+.prices__more li:last-child { border-bottom: 0; }
+.prices__more li span { color: var(--text-dim); }
+.prices__more li b { font-family: var(--f-serif); font-size: 22px; font-weight: 600; white-space: nowrap; }
+.prices__more li small { font-family: var(--f-sans); font-size: 13px; font-weight: 400; color: var(--text-faint); }
+
+.footer__social { display: flex; gap: 18px; font-size: 14px; }
+.footer__social a { color: var(--gold-2); }
+.footer__social a:hover { color: var(--gold-3); }
+
+@media (max-width: 960px) {
+  .video__inner { grid-template-columns: 1fr; }
+  .video__text { text-align: center; }
+  .video__text .divider--left { margin-inline: auto; justify-content: center; }
+  .video__actions { justify-content: center; }
+  .video .eyebrow::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+}
+@media (max-width: 640px) {
+  .video__actions { flex-direction: column; }
+  .video__actions .btn { width: 100%; white-space: normal; }
+  .video__frame { width: min(100%, 320px); }
+  .prices__more { padding: 22px 20px; }
+  .prices__more li { flex-direction: column; gap: 2px; }
+}
+.reviews__grid .review { padding-top: 52px; }
+@media (max-width: 960px) {
+  .video__text .divider--left::before { display: block; }
+}

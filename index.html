@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -165,6 +165,29 @@
       <a href="#about" class="scroll-hint" aria-label="Прокрутить вниз">
         <span></span>
       </a>
+    </section>
+
+    <!-- ===== VIDEO ===== -->
+    <section class="section video" id="video">
+      <div class="container video__inner">
+        <div class="video__text">
+          <p class="eyebrow reveal">Видео-приглашение</p>
+          <h2 class="section__title reveal">«Лучший из вас тот, кто изучает Коран и обучает ему»</h2>
+          <p class="video__src reveal">Хадис, сборник аль-Бухари</p>
+          <div class="divider divider--left reveal" aria-hidden="true"><span></span></div>
+          <p class="reveal">Послушайте короткое обращение о достоинстве Корана и приглашение к обучению в TANZIL Academy.</p>
+          <div class="video__actions reveal">
+            <a href="#enroll" class="btn btn--gold">Записаться на обучение</a>
+            <a href="https://www.instagram.com/tanzil.academy/" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Больше видео в Instagram</a>
+          </div>
+        </div>
+        <div class="video__frame reveal">
+          <video controls playsinline preload="none" poster="assets/video/invite-poster.jpg">
+            <source src="assets/video/invite.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+          </video>
+        </div>
+      </div>
     </section>
 
     <!-- ===== ABOUT ===== -->
@@ -418,7 +441,15 @@
             <a href="#enroll" class="btn btn--outline price__btn">Записаться</a>
           </article>
         </div>
-        <p class="prices__note reveal">Стоимость курсов по арабскому языку, нахву, сарфу и хадисам уточняйте при записи.</p>
+        <div class="prices__more reveal">
+          <p class="prices__more-title">Арабский язык и хадисы</p>
+          <ul>
+            <li><span>Арабский язык</span><b>4 500 ₽ <small>/ месяц</small></b></li>
+            <li><span>Нахв</span><b>4 500 ₽ <small>/ месяц</small></b></li>
+            <li><span>Сарф</span><b>4 500 ₽ <small>/ месяц</small></b></li>
+            <li><span>40 хадисов имама ан-Навави</span><b>4 500 ₽ <small>/ месяц</small></b></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -510,39 +541,94 @@
       <div class="container">
         <header class="section__head">
           <p class="eyebrow reveal">Отзывы</p>
-          <h2 class="section__title reveal">Слова наших учеников</h2>
+          <h2 class="section__title reveal">Что говорят ученики и ученицы</h2>
           <div class="divider reveal" aria-hidden="true"><span></span></div>
-          <p class="section__lead reveal">Скоро здесь появятся отзывы учеников и учениц TANZIL Academy.</p>
+          <p class="section__lead reveal">Настоящие отзывы из нашего Telegram-канала. Имена авторов мы не публикуем.</p>
         </header>
 
-        <div class="reviews__grid">
-          <article class="review reveal">
+        <div class="reviews__filter reveal" role="group" aria-label="Фильтр отзывов">
+          <button class="chip is-active" data-f="all" aria-pressed="true">Все</button>
+          <button class="chip" data-f="m" aria-pressed="false">Ученики</button>
+          <button class="chip" data-f="f" aria-pressed="false">Ученицы</button>
+        </div>
+
+        <div class="reviews__grid" id="reviewsGrid">
+          <article class="review" data-g="f">
             <span class="review__mark" aria-hidden="true">“</span>
-            <div class="review__lines" aria-hidden="true"><span></span><span></span><span></span><span class="short"></span></div>
-            <p class="review__note">Место для отзыва</p>
+            <p class="review__text">Закончились уроки, так было приятно проводить с вами время. Спасибо за ваш труд и терпение, всегда шли на уступки со временем, так как у меня маленькие дети, не всегда получалось вовремя. Спасибо, что помогли мне с таджвидом, и этот Рамадан благодаря вам я встретила, читая Книгу Аллаха. Пусть Аллах воздаст вам за ваши труды.</p>
             <div class="review__author">
               <span class="review__avatar" aria-hidden="true"></span>
-              <span><b>Ученик</b><small>Направление обучения</small></span>
+              <span><b>Ученица</b><small>Отзыв из Telegram</small></span>
             </div>
           </article>
-          <article class="review reveal">
+          <article class="review" data-g="m">
             <span class="review__mark" aria-hidden="true">“</span>
-            <div class="review__lines" aria-hidden="true"><span></span><span></span><span class="short"></span></div>
-            <p class="review__note">Место для отзыва</p>
+            <p class="review__text">ДжазакАллаху хайран за такого наставника и брата, который за два месяца научил чтению Корана, за его терпение, за качество преподавания, за красивое объяснение, за внимание, за каждую выделенную ошибку в моём чтении. Отдельно благодарен и очень ценю возможность спросить непонятные моменты даже после Академии. Я благодарен академии за такую возможность, за таких учителей, как брат Абдульалим.</p>
             <div class="review__author">
               <span class="review__avatar" aria-hidden="true"></span>
-              <span><b>Ученица</b><small>Направление обучения</small></span>
+              <span><b>Ученик</b><small>Отзыв из Telegram</small></span>
             </div>
           </article>
-          <article class="review reveal">
+          <article class="review" data-g="f">
             <span class="review__mark" aria-hidden="true">“</span>
-            <div class="review__lines" aria-hidden="true"><span></span><span></span><span></span><span class="short"></span></div>
-            <p class="review__note">Место для отзыва</p>
+            <p class="review__text">Хочу сказать огромное спасибо тебе за то, что помогла мне в чтении. Я безмерно благодарна тебе, и бесконечная хвала Аллаху. Всё было прекрасно, объясняла всё очень понятно и доходчиво. БаракАллаху фик, пусть Всевышний будет доволен тобою в этом мире и в мире вечном.</p>
             <div class="review__author">
               <span class="review__avatar" aria-hidden="true"></span>
-              <span><b>Ученик</b><small>Направление обучения</small></span>
+              <span><b>Ученица</b><small>Отзыв из Telegram</small></span>
             </div>
           </article>
+          <article class="review" data-g="m">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">Рекомендую данную школу для обучения Корану. Отличный преподаватель, в моём случае брат Зейд. Чётко и ясно доносит знания, также хорошо ставит произношение. По времени уроков и дням всегда можно договориться с преподавателем, что очень удобно.</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Ученик</b><small>Отзыв из Telegram</small></span>
+            </div>
+          </article>
+          <article class="review" data-g="f">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">Пусть Аллах будет доволен вами за то, что учили меня всё это время. Очень понравился курс, вы прекрасная и понимающая устаза. Понравилось, что вы всегда скидывали дополнительно произношение букв и правил, разные полезные видео по таджвиду, давали наставления. Это всё очень ценно.</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Ученица</b><small>Отзыв из Telegram</small></span>
+            </div>
+          </article>
+          <article class="review" data-g="m">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">Брат, уроки нравятся, давно искал преподавателя, чтобы сам грамотно читал и учил так читать. Настойчиво учит, пока не будет правильное произношение, следит, использую ли правильную методологию, грамотно корректирует, доходчиво объясняет правила, пока не будет понятно. Требовательный, адабный, серьёзный, воспитанный преподаватель. Также очень нравится, когда урок начинаем с дуа и заканчиваем на дуа. Я начал чувствовать сладость чтения, тягу к Корану и улучшение веры. Ма шаа Аллагь.</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Ученик</b><small>Отзыв из Telegram</small></span>
+            </div>
+          </article>
+          <article class="review" data-g="f">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">Спасибо вам большое, что научили меня такому важному и благому делу. Пусть вам за это воздастся. На самом деле, спасибо, что не оставили меня с моим ужасным графиком.</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Ученица</b><small>Отзыв из Telegram</small></span>
+            </div>
+          </article>
+          <article class="review" data-g="m">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">Уроки проходят, ин шаа Аллагь, на высшем уровне. Учитель Заид всё ясно и чётко объясняет и ошибки сразу на месте устраняет. За месяц обучения уже по воле Всевышнего потихоньку заканчиваем книгу «Муаллим сани».</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Ученик</b><small>Отзыв из Telegram</small></span>
+            </div>
+          </article>
+          <article class="review" data-g="m">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">Ма шаа Аллагь, учитель просто гигант, очень доходчиво всё объясняет, просто одно удовольствие с ним урок проводить. БаракаЛлагьу фик, пусть Аллагь будет доволен им.</p>
+            <div class="review__author">
+              <span class="review__avatar" aria-hidden="true"></span>
+              <span><b>Ученик</b><small>Отзыв из Telegram</small></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews__more reveal">
+          <a href="https://t.me/otzivitanzil" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Все отзывы в Telegram</a>
         </div>
       </div>
     </section>
@@ -584,7 +670,7 @@
           </details>
           <details class="faq__item reveal">
             <summary>Сколько стоит обучение?<span class="faq__icon" aria-hidden="true"></span></summary>
-            <div class="faq__answer"><p>Чтение Корана с нуля — 5 000 ₽, исправление чтения — 4 500 ₽, заучивание Корана — 4 000 ₽ в месяц. Стоимость курсов по арабскому языку, нахву, сарфу и хадисам уточняйте при записи.</p></div>
+            <div class="faq__answer"><p>Чтение Корана с нуля — 5 000 ₽, исправление чтения — 4 500 ₽, заучивание Корана — 4 000 ₽ в месяц. Арабский язык, нахв, сарф и 40 хадисов имама ан-Навави — по 4 500 ₽ в месяц.</p></div>
           </details>
         </div>
       </div>
@@ -609,8 +695,16 @@
               <a href="https://t.me/Mual1ma" target="_blank" rel="noopener noreferrer">Telegram · @Mual1ma</a>
             </li>
             <li>
+              <span class="contacts__label">Telegram-канал</span>
+              <a href="https://t.me/akademiya_tanzil" target="_blank" rel="noopener noreferrer">@akademiya_tanzil</a>
+            </li>
+            <li>
+              <span class="contacts__label">Instagram</span>
+              <a href="https://www.instagram.com/tanzil.academy/" target="_blank" rel="noopener noreferrer">@tanzil.academy</a>
+            </li>
+            <li>
               <span class="contacts__label">Формат</span>
-              <span>Онлайн-занятия</span>
+              <span>Онлайн-занятия в Zoom</span>
             </li>
           </ul>
         </div>
@@ -634,6 +728,10 @@
         <a href="#faq">Вопросы</a>
         <a href="#enroll">Запись</a>
       </nav>
+      <div class="footer__social">
+        <a href="https://t.me/akademiya_tanzil" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.instagram.com/tanzil.academy/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
       <p class="footer__copy">© <span id="year">2026</span> TANZIL Academy. Коран, арабский язык и хадисы онлайн.</p>
     </div>
   </footer>
@@ -642,6 +740,6 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
   </a>
 
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </body>
 </html>

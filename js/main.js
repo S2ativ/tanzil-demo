@@ -97,3 +97,22 @@
     });
   });
 })();
+
+/* ---------- Reviews filter ---------- */
+(function () {
+  var chips = document.querySelectorAll('.reviews__filter .chip');
+  var cards = document.querySelectorAll('#reviewsGrid .review');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-f');
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      cards.forEach(function (card) {
+        card.hidden = f !== 'all' && card.getAttribute('data-g') !== f;
+      });
+    });
+  });
+})();
