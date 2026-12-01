@@ -116,3 +116,21 @@
     });
   });
 })();
+
+/* ---------- Teachers: "read more" for long bios ---------- */
+(function () {
+  var cards = document.querySelectorAll('.teacher');
+  cards.forEach(function (card) {
+    var text = card.querySelector('.teacher__about');
+    var btn = card.querySelector('.teacher__more');
+    if (!text || !btn) return;
+    card.classList.add('is-clamped');
+    if (text.scrollHeight - text.clientHeight < 4) { card.classList.remove('is-clamped'); return; }
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var open = card.classList.toggle('is-clamped') === false;
+      btn.textContent = open ? 'Свернуть' : 'Читать полностью';
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+})();
