@@ -42,6 +42,27 @@
     if (window.innerWidth > 960 && nav.classList.contains('is-open')) setMenu(false);
   });
 
+  /* ---------- Smooth scroll to sections, below the fixed header ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function headerOffset() {
+    // после прокрутки шапка становится ниже, берём её итоговую высоту
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h-scrolled'));
+    return isNaN(v) ? header.offsetHeight : v;
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = link.getAttribute('href');
+    if (id.length < 2) return;
+    var target = document.getElementById(id.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    if (nav.classList.contains('is-open')) setMenu(false);
+    var top = id === '#top' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', id);
+  });
+
   /* ---------- Reveal on scroll ---------- */
   var reveals = document.querySelectorAll('.reveal');
   // stagger siblings inside the same parent

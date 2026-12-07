@@ -21,6 +21,7 @@
 
   --radius: 18px;
   --header-h: 80px;
+  --header-h-scrolled: 68px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 
   --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='84' viewBox='0 0 60 84'%3E%3Cpath d='M8 84V40C8 26 18 16 30 6C42 16 52 26 52 40V84' fill='none' stroke='%23C5A568' stroke-width='.8'/%3E%3C/svg%3E");
@@ -47,7 +48,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ::selection { background: var(--gold); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; border-radius: 4px; }
-section[id] { scroll-margin-top: calc(var(--header-h) - 10px); }
+/* отступ под фиксированную шапку при переходе по меню (шапка после прокрутки 68px) */
+section[id] { scroll-margin-top: var(--header-h-scrolled); }
 
 .container { width: min(1200px, 100% - 48px); margin-inline: auto; }
 
@@ -168,7 +170,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 10px); }
   border-bottom: 1px solid transparent;
 }
 .header.is-scrolled {
-  --header-h: 68px;
+  --header-h: var(--header-h-scrolled);
   background: rgba(7, 20, 38, .82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -693,8 +695,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 10px); }
 .price__btn { width: 100%; }
 
 .nav__link { white-space: nowrap; }
-@media (max-width: 1180px) and (min-width: 961px) { .nav { gap: 18px; } .nav__link { font-size: 13.5px; } .nav__link[href="#advantages"] { display: none; } }
-@media (max-width: 1040px) and (min-width: 961px) { .nav__link[href="#contacts"] { display: none; } }
 @media (max-width: 960px) { .prices__grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; gap: 34px; } }
 
 /* ---------- Academy update ---------- */
@@ -754,7 +754,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 10px); }
 
 .prices__note { text-align: center; margin-top: 30px; color: var(--text-dim); font-size: 15px; }
 
-@media (max-width: 1180px) and (min-width: 961px) { .nav__link[href="#process"] { display: none; } }
 @media (max-width: 1080px) {
   .cards--4, .teachers__grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -829,4 +828,26 @@ section[id] { scroll-margin-top: calc(var(--header-h) - 10px); }
 .reviews__grid .review { padding-top: 52px; }
 @media (max-width: 960px) {
   .video__text .divider--left::before { display: block; }
+}
+
+/* ---------- Update 07.12: меню, цены в карточках, 4 цены ---------- */
+@media (max-width: 1180px) and (min-width: 961px) { .nav { gap: 18px; } .nav__link { font-size: 13.5px; } }
+@media (max-width: 1060px) and (min-width: 961px) { .nav { gap: 14px; } .nav__cta { padding-inline: 16px; } }
+
+.card:not(.card--cta) { display: flex; flex-direction: column; }
+.card__price {
+  margin-top: auto; padding-top: 18px;
+  font-family: var(--f-serif); font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--text);
+}
+.card__price small { font-family: var(--f-sans); font-size: 13px; font-weight: 400; color: var(--text-faint); }
+
+.prices__grid--4 { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.prices__grid--4 .price { padding: 40px 26px 28px; }
+.prices__grid--4 .price__title { font-size: 25px; }
+.prices__grid--4 .price__value span { font-size: 46px; }
+@media (max-width: 1180px) and (min-width: 961px) {
+  .prices__grid--4 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-inline: auto; gap: 34px 22px; }
+}
+@media (max-width: 960px) {
+  .prices__grid--4 { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; gap: 34px; }
 }
