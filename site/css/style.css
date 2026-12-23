@@ -858,3 +858,35 @@ section[id] { scroll-margin-top: var(--header-h-scrolled); }
 @media (max-width: 960px) {
   .prices__grid--4 { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; gap: 34px; }
 }
+
+/* ---------- Страница 404 ---------- */
+.notfound { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; text-align: center; }
+.notfound__header { padding: 22px 0; }
+.notfound__main {
+  position: relative; isolation: isolate; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  padding: 24px 18px 48px;
+}
+.notfound .hero__pattern {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%);
+}
+.notfound__arch { width: 200px; height: 250px; }
+.notfound__arch text { font-family: var(--f-serif); font-size: 72px; font-weight: 600; fill: var(--gold-2); }
+.notfound__footer { padding: 22px 18px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--text-faint); }
+
+/* ---------- Зоны нажатия на телефоне: не меньше 44px ---------- */
+@media (max-width: 768px) {
+  .nav__link { min-height: 44px; }
+
+  /* невидимая область вокруг ссылки, вид не меняется */
+  .teacher__more, .contacts__list a { position: relative; }
+  .teacher__more::after, .contacts__list a::after {
+    content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 46px; transform: translateY(-50%);
+  }
+
+  /* ссылки в подвале стоят в несколько рядов, поэтому высота настоящая, чтобы зоны не перекрывались */
+  .footer__nav { row-gap: 0; }
+  .footer__nav, .footer__social { margin-block: -10px; }
+  .footer__nav a, .footer__social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+}
